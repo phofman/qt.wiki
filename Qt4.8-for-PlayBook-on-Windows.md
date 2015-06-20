@@ -1,4 +1,5 @@
 #Prerequisites
+ - [BlackBerry PlayBook NDK 2.1.0](http://developer.blackberry.com/playbook/native/download/)
  - Visual Studio Professional
   - Qt v4.8.3 build system doesn't support any newer version than VS2010
   - Qt v4.8.6 supports VS2012 & VS2013
