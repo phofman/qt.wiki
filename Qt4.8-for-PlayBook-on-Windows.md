@@ -68,8 +68,10 @@
 
 4. [Optional] prepare the compacted outcome folder - `nmake install`
 
-> Note: It will build some tools, copy libraries and headers into dedicated folder `T:\dev\Qt4.8.6-PlayBook-arm` as defined in previous step.  
-> Time: ~25 mins; however since the Qt .so are already built, this step can be skipped.
+ > Note: It will build some tools, copy libraries and headers into dedicated folder `T:\dev\Qt4.8.6-PlayBook-arm` as defined in previous step.  
+ > Time: ~25 mins; however since the Qt .so are already built, this step can be skipped.
+
+5. Copy the platform plugin from the repository (path: `plugins/platforms/libblackberry.so`) into the outcome folder above. Unfortunately it's not done automatically in previous step and without that file nothing will run.
 
 
 #Hints
