@@ -14,8 +14,8 @@
 > Whole build should take less than 20 mins.
 
 
-1. download sources from (official place, where even Qt Team from BlackBerry pushes stuff):
->  git clone https://gitorious.org/qt/qt.git 
+1. download sources from (official place, where even Qt Team from BlackBerry pushes stuff):  
+ `git clone https://gitorious.org/qt/qt.git`
 
 2. compile `configure.exe` for Win32 (to overwrite the one from repository with latest from source-code):
 
