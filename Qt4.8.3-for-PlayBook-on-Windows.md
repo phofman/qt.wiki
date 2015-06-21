@@ -30,16 +30,18 @@
  
  Configure the build - I actually use existing configure/qmake and compiler from VS2012 to overwrite existing toolset.
 
- c. `Start Command Prompt` and then type
+ c. `Start Command Prompt` then
 
- d. `configure.exe -opensource -confirm-license -platform win32-g++ -nomake examples -nomake demos`
+ d. update PATH variable to find `mingw32-make.exe` - `set PATH=%PATH%;C:\MinGW\bin;`
+
+ e. and type command - `configure.exe -opensource -confirm-license -platform win32-g++ -nomake examples -nomake demos`
  
  > Note: List of all platforms can be found inside **mkspecs** folder  
  > Time: 2-3 mins
 
- e. change folder to configure source - `cd tools/configure`
+ f. change folder to configure source - `cd tools/configure`
 
- f. perform the build - `mingw32-make -j`
+ g. perform the build - `mingw32-make -j`
 
  > Note: Now, new *configure.exe* was placed inside the Qt sources folder directly (entered in step 2.) and overwritten the original one.  
  > Time: 30secs.  
@@ -79,12 +81,14 @@
 +#include <GLES2/gl2.h>
 ``` 
 
- f. configure build for PlayBook device (ARM) - `configure.exe -opensource -confirm-license -release -platform win32-msvc2010 -xplatform blackberry-armv7le-qcc -arch arm -nomake examples -nomake demos -no-webkit -no-neon -no-qt3support -opengl es2 -prefix T:\dev\Qt4.8.3-PlayBook-arm`
+ f. update PATH variable to find `mingw32-make.exe` - `set PATH=%PATH%;C:\MinGW\bin;`
+
+ g. configure build for PlayBook device (ARM) - `configure.exe -opensource -confirm-license -release -platform win32-msvc2010 -xplatform blackberry-armv7le-qcc -arch arm -nomake examples -nomake demos -no-webkit -no-neon -no-qt3support -opengl es2 -prefix T:\dev\Qt4.8.3-PlayBook-arm`
 
  > Note: You might want to update the path, where the final libraries and headers are placed, instead of using drive `T:`  
  > Time: 1 min
  
- g. build it - `mingw32-make -j`
+ h. build it - `mingw32-make -j`
 
  > Note: use whatever number of cores your processor has  
  > Time: ~10mins
