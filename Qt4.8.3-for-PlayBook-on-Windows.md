@@ -83,7 +83,7 @@
 
  f. update PATH variable to find `mingw32-make.exe` - `set PATH=%PATH%;C:\MinGW\bin;`
 
- g. configure build for PlayBook device (ARM) - `configure.exe -opensource -confirm-license -release -platform win32-msvc2010 -xplatform blackberry-armv7le-qcc -arch arm -nomake examples -nomake demos -no-webkit -no-neon -no-qt3support -opengl es2 -prefix T:\dev\Qt4.8.3-PlayBook-arm`
+ g. configure build for PlayBook device (ARM) - `configure.exe -opensource -confirm-license -release -platform win32-g++ -xplatform blackberry-armv7le-qcc -arch arm -nomake examples -nomake demos -no-webkit -no-neon -no-qt3support -opengl es2 -prefix T:\dev\Qt4.8.3-PlayBook-arm`
 
  > Note: You might want to update the path, where the final libraries and headers are placed, instead of using drive `T:`  
  > Time: 1 min
