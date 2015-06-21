@@ -1,14 +1,14 @@
 #Prerequisites
  - [BlackBerry PlayBook NDK 2.1.0](http://developer.blackberry.com/playbook/native/download/)
- - Visual Studio Professional
-  - Qt v4.8.3 build system doesn't support any newer version than VS2010
-  - Qt v4.8.6 supports VS2012 & VS2013 *(might not work on PlayBook at runtime, but this guide shows differences in command calls)*
+ - Visual Studio 2010 Professional (Qt v4.8.3 build system doesn't support any newer version)
  - [Git](http://git-scm.com/) (1.6+)
  - [Python](https://www.python.org/downloads/windows/) (2.6+)
  - [Perl](https://www.perl.org/get.html) (5.14+)
- - [jom](http://qt-project.org/wiki/jom) (1.0.14+)
+ - [MinGW32](http://www.mingw.org/)
 
 **Essentially there are other Qt branches/tags available. However v4.8.3 is the last supported version for PlayBook. Even though newer versions might compile (after this [fix](https://supportforums.blackberry.com/t5/Native-Development/Erreur-building-Qt4-8-3-pour-Playbook/td-p/1959759)) they won't run at runtime!**
+
+> Official Qt tutorial is available at [Qt Wiki](http://wiki.qt.io/Building-Qt4-for-Blackberry) pages. You can also find some extra hints [here](https://atstechlab.wordpress.com/) and [here](http://bgmotey.blogspot.nl/2012/03/qthelloworld-in-momentics-ide-for-ms.html).
 
 #Steps
 
@@ -30,18 +30,16 @@
  
  Configure the build - I actually use existing configure/qmake and compiler from VS2012 to overwrite existing toolset.
 
- c. `Start Visual Studio 2010 x86 Command Prompt` and then type
+ c. `Start Command Prompt` and then type
 
- d. `configure.exe -opensource -confirm-license -platform win32-msvc2010 -nomake examples -nomake demos`
+ d. `configure.exe -opensource -confirm-license -platform win32-g++ -nomake examples -nomake demos`
  
  > Note: List of all platforms can be found inside **mkspecs** folder  
  > Time: 2-3 mins
 
  e. change folder to configure source - `cd tools/configure`
 
- f. generate makefile - `..\..\bin\qmake.exe`
- 
- g. perform the build - `nmake`
+ f. perform the build - `mingw32-make -j`
 
  > Note: Now, new *configure.exe* was placed inside the Qt sources folder directly (entered in step 2.) and overwritten the original one.  
  > Time: 30secs.
@@ -60,19 +58,17 @@
  
  e. configure build for PlayBook device (ARM) - `configure.exe -opensource -confirm-license -release -platform win32-msvc2010 -xplatform blackberry-armv7le-qcc -arch arm -nomake examples -nomake demos -no-webkit -no-neon -no-qt3support -opengl es2 -prefix T:\dev\Qt4.8.3-PlayBook-arm`
 
- or for **v4.8.6** on Visual Studio 2012 x86 Command Prompt - `configure.exe -opensource -confirm-license -release -platform win32-msvc2012 -xplatform blackberry-playbook-armv7le-qcc -arch arm -nomake examples -nomake demos -no-webkit -no-neon -no-inotify -no-qt3support -opengl es2 -prefix T:\dev\Qt4.8.6-PlayBook-arm`
-
  > Note: You might want to update the path, where the final libraries and headers are placed, instead of using drive `T:`  
  > Time: 1 min
  
- f. build it - `jom -j 8`
+ f. build it - `mingw32-make -j`
 
  > Note: use whatever number of cores your processor has  
  > Time: ~10mins
 
-4. [Optional] prepare the compacted outcome folder - `nmake install`
+4. [Optional] prepare the compacted outcome folder - `mingw32-make -j install`
 
- > Note: It will build some tools, copy libraries and headers into dedicated folder `T:\dev\Qt4.8.6-PlayBook-arm` as defined in previous step.  
+ > Note: It will build some tools, copy libraries and headers into dedicated folder `T:\dev\Qt4.8.3-PlayBook-arm` as defined in previous step.  
  > Time: ~25 mins; however since the Qt .so are already built, this step can be skipped.
 
 5. Copy the platform plugin from the repository (path: `plugins/platforms/libblackberry.so`) into the outcome folder above. Unfortunately it's not done automatically in previous step and without that file nothing will run.
