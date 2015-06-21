@@ -19,11 +19,11 @@
  or alternatively configure the x86 build -  
  `./configure -opensource -confirm-license -qpa -iconv -shared -release -xplatform blackberry-x86-qcc      -little-endian -arch i386 -largefile -nomake examples -nomake demos -xmlpatterns -no-webkit -no-rpath -opengl es2 -reduce-exports -system-sqlite -no-neon -prefix /volumes/qt-4.8.6-x86-playbook`
 
-> Note: You should pick-up only one configuration at a time.
+ > Note: You should pick-up only one configuration at a time.
 
 6. execute the build and produce the package - `make && make install`
 
-> Note: Outcomes will appear inside `/volumes/qt-4.8.6-arm-playbook` or `/volumes/qt-4.8.6-x86-playbook` respectively. Folder can be specified at step 5.
+ > Note: Outcomes will appear inside `/volumes/qt-4.8.6-arm-playbook` or `/volumes/qt-4.8.6-x86-playbook` respectively. Folder can be specified at step 5.
 
 #Hints
 Somehow the binaries produced on Linux are smaller, comparing to the ones build on [Windows](Qt4.8-for-PlayBook-on-Windows).
