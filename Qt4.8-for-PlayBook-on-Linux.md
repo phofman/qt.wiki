@@ -11,7 +11,7 @@
 
 3. Change to version 4.8.3 - `git checkout v4.8.3`
 
- > **Essentially there are other Qt branches/labels available. However v4.8.3 is the last supported version by PlayBook. Even though newer versions might compile (after this [fix](https://supportforums.blackberry.com/t5/Native-Development/Erreur-building-Qt4-8-3-pour-Playbook/td-p/1959759)) they won't run at runtime!**
+ > **Essentially there are other Qt branches/tags available. However v4.8.3 is the last supported version for PlayBook. Even though newer versions might compile (after this [fix](https://supportforums.blackberry.com/t5/Native-Development/Erreur-building-Qt4-8-3-pour-Playbook/td-p/1959759)) they won't run at runtime!**
 
 4. import PlayBook build environment - `source ~/bbndk/playbook-2.1.0/bbndk-env.sh`
 
