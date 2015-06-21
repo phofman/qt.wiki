@@ -41,7 +41,9 @@
 
  f. change folder to configure source - `cd tools/configure`
 
- g. perform the build - `mingw32-make -j`
+ g. [*for VS2010 only*] generate makefile - `..\..\bin\qmake.exe`
+
+ h. perform the build - `mingw32-make -j`
 
  > Note: Now, new *configure.exe* was placed inside the Qt sources folder directly (entered in step 2.) and overwritten the original one.  
  > Time: 30secs.  
