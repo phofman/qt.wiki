@@ -23,7 +23,7 @@
 
  > Note: You should pick-up only one configuration at a time.
 
-6. execute the build and produce the package - `make && make install`
+6. execute the build and produce the package - `make -j && make -j install`
 
  > Note: Outcomes will appear inside `/volumes/qt-4.8.3-arm-playbook` or `/volumes/qt-4.8.3-x86-playbook` respectively. Folder can be specified at step 5.
 
