@@ -42,7 +42,9 @@
  f. perform the build - `mingw32-make -j`
 
  > Note: Now, new *configure.exe* was placed inside the Qt sources folder directly (entered in step 2.) and overwritten the original one.  
- > Time: 30secs.
+ > Time: 30secs.  
+
+ > Alternatively `-platform win32-msvc2010` could be used in place of `win32-g++`. In that case build should be performer using `nmake` of Visual Studio.
 
 3. build **Qt 4.8.3 for PlayBook**:
 
@@ -55,13 +57,34 @@
  d. clean MAKEFLAGS variable - `set MAKEFLAGS=`
 
  > Note: unfortunately PlayBook env-script setups MAKEFLAGS variable, that interferes with Qt make-system, that's why need to clean it (was: `set MAKEFLAGS=-IC:/bbndk/playbook_2.1.0/target/qnx6/usr/include`)
- 
- e. configure build for PlayBook device (ARM) - `configure.exe -opensource -confirm-license -release -platform win32-msvc2010 -xplatform blackberry-armv7le-qcc -arch arm -nomake examples -nomake demos -no-webkit -no-neon -no-qt3support -opengl es2 -prefix T:\dev\Qt4.8.3-PlayBook-arm`
+
+ e. update the `src/gui/egl/qegl_p.h` to avoid runtime compilation errors of the QtOpenGL.so (mostly inside: `egl/qegl.cpp` and `egl/qeglproperties.cpp`):
+
+ ```diff
+-//types from egltypes.h for compiling stub without EGL headers
+-typedef int EGLBoolean;
+-typedef int EGLint;
+-typedef int EGLenum;
+-typedef int    NativeDisplayType;
+-typedef void*  NativeWindowType;
+-typedef void*  NativePixmapType;
+-typedef int EGLDisplay;
+-typedef int EGLConfig;
+-typedef int EGLSurface;
+-typedef int EGLContext;
+-typedef int EGLClientBuffer;
+-#define EGL_NONE            0x3038  /* Attrib list terminator */
++#include <EGL/egl.h>
++#include <EGL/eglplatform.h>
++#include <GLES2/gl2.h>
+``` 
+
+ f. configure build for PlayBook device (ARM) - `configure.exe -opensource -confirm-license -release -platform win32-msvc2010 -xplatform blackberry-armv7le-qcc -arch arm -nomake examples -nomake demos -no-webkit -no-neon -no-qt3support -opengl es2 -prefix T:\dev\Qt4.8.3-PlayBook-arm`
 
  > Note: You might want to update the path, where the final libraries and headers are placed, instead of using drive `T:`  
  > Time: 1 min
  
- f. build it - `mingw32-make -j`
+ g. build it - `mingw32-make -j`
 
  > Note: use whatever number of cores your processor has  
  > Time: ~10mins
@@ -79,3 +102,20 @@
 2. To perform final installation `make` from MinGW or CygWin could be used. Although it's not necessary for builds using VS2012 (VS2010 had lots of issues there).
 3. Call to `mkdir -p` on Windows requires backslashes in path, otherwise reports command error.
 4. `make` from CygWin or MinGW doesn't accept stream redirections followed by file name without space between them ( `make.exe >"t:/dev/log.txt"` ) and could be a source of failed build / installation.
+5. Without update to the `src/gui/egl/qegl_p.h`, you could experience following EGL/GLESv2 errors:
+
+```c
+egl/qegl.cpp: In constructor 'QEglContext::QEglContext()':
+egl/qegl.cpp:94: error: 'EGL_NO_CONTEXT' was not declared in this scope
+egl/qegl.cpp:96: error: 'EGL_NO_SURFACE' was not declared in this scope
+egl/qegl.cpp: In member function 'bool QEglContext::isValid() const':
+egl/qegl.cpp:118: error: 'EGL_NO_CONTEXT' was not declared in this scope
+egl/qegl.cpp: In function 'EGLConfig QEgl::defaultConfig(int, QEgl::API, QEgl::ConfigOptions)':
+egl/qegl.cpp:219: error: 'EGL_CONFIG_ID' was not declared in this scope
+egl/qegl.cpp:223: error: 'eglChooseConfig' was not declared in this scope
+egl/qegl.cpp:235: error: 'EGL_WINDOW_BIT' was not declared in this scope
+egl/qegl.cpp:238: error: 'EGL_PIXMAP_BIT' was not declared in this scope
+egl/qegl.cpp:241: error: 'EGL_PBUFFER_BIT' was not declared in this scope
+egl/qegl.cpp:253: error: 'EGL_SURFACE_TYPE' was not declared in this scope
+egl/qegl.cpp:271: error: 'EGL_STENCIL_SIZE' was not declared in this scope
+```
