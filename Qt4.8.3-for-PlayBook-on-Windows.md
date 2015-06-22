@@ -110,7 +110,7 @@
 4. `make` from CygWin or MinGW doesn't accept stream redirections followed by file name without space between them ( `make.exe >"t:/dev/log.txt"` ) and could be a source of failed build / installation.
 5. Without update to the `src/gui/egl/qegl_p.h`, you could experience following EGL/GLESv2 errors:
 
-```c
+ ```c
 egl/qegl.cpp: In constructor 'QEglContext::QEglContext()':
 egl/qegl.cpp:94: error: 'EGL_NO_CONTEXT' was not declared in this scope
 egl/qegl.cpp:96: error: 'EGL_NO_SURFACE' was not declared in this scope
@@ -125,3 +125,6 @@ egl/qegl.cpp:241: error: 'EGL_PBUFFER_BIT' was not declared in this scope
 egl/qegl.cpp:253: error: 'EGL_SURFACE_TYPE' was not declared in this scope
 egl/qegl.cpp:271: error: 'EGL_STENCIL_SIZE' was not declared in this scope
 ```
+
+6. If you find an error, where some symbols can't be found:  
+`QGLContextPrivate::swapRegion(QRegion const&)` (or mangled as `_ZN17QGLContextPrivate10swapRegionERK7QRegion`) referenced from libQtOpenGL.so.4, the easiest way to fix is is to compile without reference to QtOpenGL, instead use EGL library. The QtOpenGL must be, however, placed inside the .bar file. The strangest thing is comparision, that the Linux-compiled version has no such a problem.
