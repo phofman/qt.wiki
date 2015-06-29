@@ -105,7 +105,7 @@
 
 #Hints
 1. To reconfigure the build execute command: `nmake confclean` and again call `configure` with another set of parameters.
-2. To perform final installation `make` from MinGW or CygWin could be used. Although it's not necessary for builds using VS2012 (VS2010 had lots of issues there).
+2. To perform final installation `make` from MinGW or CygWin could be used. Although it's not necessary. Keep in mind that this version supports mostly VS2010.
 3. Call to `mkdir -p` on Windows requires backslashes in path, otherwise reports command error.
 4. `make` from CygWin or MinGW doesn't accept stream redirections followed by file name without space between them ( `make.exe >"t:/dev/log.txt"` ) and could be a source of failed build / installation.
 5. Without update to the `src/gui/egl/qegl_p.h`, you could experience following EGL/GLESv2 errors:
